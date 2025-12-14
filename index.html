@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鯊鯊血壓</title>
+    <link rel="icon" type="image/png" href="./icon.png">
+    <link rel="apple-touch-icon" href="./icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <section id="landing-section" class="section landing-container">
+            <div class="landing-card">
+                <div class="app-logo">🦈</div>
+                <h1>鯊鯊血壓<br>健康紀錄助手</h1>
+                <p class="subtitle">為了走更長遠的路，<br>每天都要關心自己的心跳！</p>
+                <button id="go-login-btn" class="btn btn-primary btn-lg">開始記錄</button>
+            </div>
+        </section>
+
+        <section id="login-section" class="section hidden">
+            <div class="login-card">
+                <button id="back-to-landing" class="btn-icon back-btn">←</button>
+                <div class="app-logo small">🦈</div>
+                <h2>健康登入</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">使用者名稱</label>
+                        <input type="text" id="username" name="username" required autocomplete="username"
+                            placeholder="請輸入帳號">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">通關密碼</label>
+                        <input type="password" id="password" name="password" required autocomplete="current-password"
+                            placeholder="請輸入密碼">
+                    </div>
+                    <button type="submit" class="btn btn-primary">進入系統</button>
+                    <p id="login-error" class="error-msg"></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="main-section" class="section hidden">
+            <header class="header">
+                <div class="brand">
+                    <span class="app-logo small">❤️</span>
+                    <span id="welcome-msg">歡迎回來！</span>
+                </div>
+                <button id="logout-btn" class="btn btn-sm btn-secondary">登出</button>
+            </header>
+
+            <div class="bells-card">
+                <div class="budget-main-display" id="budget-section">
+                    <span class="label-lg">最近一次測量 (收縮/舒張)</span>
+                    <div class="amount-hero" id="latest-bp" style="font-size: 2.5rem;">--/--</div>
+
+                    <div class="progress-bar-bg">
+                        <div id="bp-progress-bar" class="progress-bar-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="budget-meta">
+                        <span>警戒標準: <span id="target-systolic">130</span> mmHg</span>
+                        <span id="pulse-display">❤️ --</span>
+                    </div>
+                </div>
+
+                <div class="bell-stats">
+                    <div class="stat-item income">
+                        <span class="label">本月平均收縮</span>
+                        <span id="avg-systolic" class="amount">0</span>
+                    </div>
+                    <div class="stat-item expense">
+                        <span class="label">本月平均舒張</span>
+                        <span id="avg-diastolic" class="amount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-grid">
+                <button id="btn-add-transaction" class="action-card income">
+                    <span class="icon">🩺</span>
+                    <span>測量血壓</span>
+                </button>
+                <button id="btn-manage-category" class="action-card expense">
+                    <span class="icon">🏷️</span>
+                    <span>情境類別</span>
+                </button>
+            </div>
+
+            <div class="list-container">
+                <h3 id="transaction-list-title">11月紀錄</h3>
+                <div id="transaction-list" class="transaction-list">
+                    </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
